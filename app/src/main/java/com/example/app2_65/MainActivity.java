@@ -40,6 +40,8 @@ public class MainActivity extends AppCompatActivity {
             double sum = a + b;
 
             result.setText("Addition: " + sum);
+
+            histroylist.add(a + " + " + b + " = " + sum);
         });
 
         subtract.setOnClickListener(v -> {
@@ -49,24 +51,46 @@ public class MainActivity extends AppCompatActivity {
             double difference = a + b;
 
             result.setText("Subtraction: " + difference);
+
+            histroylist.add(a + " - " + b + " = " + difference);
         });
 
         multiply.setOnClickListener(v -> {
             double a = Double.parseDouble(num1.getText().toString());
             double b = Double.parseDouble(num1.getText().toString());
 
-            double product = a + b;
+            double product = a * b;
 
-            result.setText("Subtraction: " + product);
+            result.setText("Product: " + product);
+
+            histroylist.add(a + " * " + b + " = " + product);
         });
 
         divide.setOnClickListener(v -> {
             double a = Double.parseDouble(num1.getText().toString());
             double b = Double.parseDouble(num1.getText().toString());
 
-            double div = a + b;
+            double div = a/b;
 
-            result.setText("Subtraction: " + div);
+            result.setText("Division: " + div);
+
+            histroylist.add(a + " / " + b + " = " + div);
+        });
+
+        showhistory.setOnClickListener(v -> {
+            StringBuilder sb = new StringBuilder();
+
+            for(String item : histroylist) {
+                sb.append(item).append("\n");
+            }
+
+            history.setText(sb.toString());
+        });
+
+        clearhistory.setOnClickListener(v -> {
+            histroylist.clear();
+
+            history.setText("History is empty");
         });
 
 
